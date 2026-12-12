@@ -1,0 +1,14 @@
+class Solution:
+    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
+        res = [0] * len(temperatures)
+        stack = []
+
+        for i, n in enumerate(temperatures):
+            if not stack:
+                stack.append((i, n))
+            else:
+                while stack and n > stack[-1][1]:
+                    ind,num = stack.pop() 
+                    res[ind] = i - ind
+                stack.append((i,n))      
+        return res
